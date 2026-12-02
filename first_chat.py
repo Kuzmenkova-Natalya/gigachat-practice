@@ -22,14 +22,15 @@ def create_client():
         scope=scope,
         base_url='https://api.giga.chat/v1',
         model=model,
-        ca_bundle_file=ca_bundle_file)
+        ca_bundle_file=ca_bundle_file,
+        timeout=60)
     return client
-client = create_client()
-
-try:
-    with client:
-        response = client.chat.create('Чем отличается горячий лид от холодного?')
-        print('Ответ:',response.messages[0].content[0].text)
-        print('Сколько токенов использовано:',response.usage.total_tokens)
-except gigachat.exceptions.BadRequestError:
-    sys.exit('Произошла ошибка запроса')
+if __name__ == '__main__':
+    client = create_client()
+    try:
+        with client:
+            response = client.chat.create('Чем отличается горячий лид от холодного?')
+            print('Ответ:',response.messages[0].content[0].text)
+            print('Сколько токенов использовано:',response.usage.total_tokens)
+    except gigachat.exceptions.BadRequestError:
+        sys.exit('Произошла ошибка запроса')
