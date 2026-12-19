@@ -3,3 +3,4 @@ venv/
 *.crt
 *.pem
 *.cer
+__pycache__/
